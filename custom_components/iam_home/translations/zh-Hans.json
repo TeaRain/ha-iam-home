@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "登录 IAM 心够账号",
+        "description": "输入手机号：填写密码直接密码登录；填写验证码直接验证码登录；两者都留空提交会发送短信验证码。{status}",
+        "data": {
+          "phone": "手机号",
+          "password": "密码（可选）",
+          "code": "短信验证码（可选，留空则发送）"
+        }
+      },
+      "select": {
+        "title": "选择设备",
+        "data": {
+          "device": "设备"
+        }
+      }
+    },
+    "error": {
+      "invalid_phone": "手机号格式不正确",
+      "invalid_code": "验证码错误或已过期",
+      "rate_limited": "操作过于频繁，请稍后再试",
+      "cannot_connect": "无法连接心够云，请检查网络",
+      "unknown": "未知错误，请稍后重试",
+      "invalid_password": "账号或密码错误",
+      "device_not_found": "当前账号下找不到这台设备，请确认已共享给该账号"
+    },
+    "abort": {
+      "already_configured": "该设备已经配置",
+      "not_supported": "账号下没有找到受支持的 Fog 设备",
+      "unsupported_device": "该设备品类暂未适配",
+      "reauth_successful": "重新认证成功",
+      "reconfigure_successful": "重新配置成功"
+    }
+  },
+  "entity": {
+    "switch": {
+      "uv": {
+        "name": "UV"
+      },
+      "ions": {
+        "name": "负离子"
+      },
+      "child_lock": {
+        "name": "童锁"
+      },
+      "trusteeship": {
+        "name": "智能托管"
+      }
+    },
+    "sensor": {
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "hcho": {
+        "name": "甲醛"
+      },
+      "tvoc_level": {
+        "name": "异味等级"
+      },
+      "temperature": {
+        "name": "室内温度"
+      },
+      "humidity": {
+        "name": "室内湿度"
+      },
+      "filter_life": {
+        "name": "滤网寿命"
+      },
+      "timing_remain": {
+        "name": "定时关机剩余"
+      }
+    },
+    "number": {
+      "timing_off": {
+        "name": "定时关机"
+      }
+    }
+  }
+}

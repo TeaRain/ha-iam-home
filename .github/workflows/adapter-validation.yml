@@ -1,0 +1,36 @@
+name: Validate adapters
+
+on:
+  pull_request:
+    paths:
+      - "custom_components/iam_home/adapters/**"
+      - "custom_components/iam_home/strings.json"
+      - "custom_components/iam_home/translations/**"
+      - "docs/supported-devices.md"
+      - "scripts/check_adapters.py"
+      - ".github/workflows/adapter-validation.yml"
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  adapter-validation:
+    name: Adapter, translations and device list validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate adapters
+        run: python scripts/check_adapters.py

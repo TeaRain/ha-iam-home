@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to IAM Xingoo",
+        "description": "Enter phone number: fill password to sign in with password; fill SMS code to sign in with code; leave both empty and submit to request an SMS code. {status}",
+        "data": {
+          "phone": "Phone number",
+          "password": "Password (optional)",
+          "code": "SMS code (optional, empty to send)"
+        }
+      },
+      "select": {
+        "title": "Select device",
+        "data": {
+          "device": "Device"
+        }
+      }
+    },
+    "error": {
+      "invalid_phone": "Invalid phone number",
+      "invalid_code": "Invalid or expired verification code",
+      "rate_limited": "Too many requests, please try again later",
+      "cannot_connect": "Cannot reach Xingoo cloud",
+      "unknown": "Unexpected error, please try again",
+      "invalid_password": "Invalid account or password",
+      "device_not_found": "This device was not found on the account; check that it has been shared with it"
+    },
+    "abort": {
+      "already_configured": "This device is already configured",
+      "not_supported": "No supported Fog device found on this account",
+      "unsupported_device": "This device category is not supported yet",
+      "reauth_successful": "Re-authentication successful",
+      "reconfigure_successful": "Reconfiguration successful"
+    }
+  },
+  "entity": {
+    "switch": {
+      "uv": {
+        "name": "UV"
+      },
+      "ions": {
+        "name": "Negative ions"
+      },
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "trusteeship": {
+        "name": "Smart trusteeship"
+      }
+    },
+    "sensor": {
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "hcho": {
+        "name": "Formaldehyde"
+      },
+      "tvoc_level": {
+        "name": "VOC level"
+      },
+      "temperature": {
+        "name": "Room temperature"
+      },
+      "humidity": {
+        "name": "Room humidity"
+      },
+      "filter_life": {
+        "name": "Filter life"
+      },
+      "timing_remain": {
+        "name": "Timer remaining"
+      }
+    },
+    "number": {
+      "timing_off": {
+        "name": "Timer off after"
+      }
+    }
+  }
+}
