@@ -1,0 +1,13 @@
+{
+  "domain": "iam_home",
+  "name": "IAM Smart Home",
+  "codeowners": ["@TeaRain"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/TeaRain/ha-iam-home",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/TeaRain/ha-iam-home/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

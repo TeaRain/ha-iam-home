@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Home Assistant runtime
+.storage/
+home-assistant.log*
+home-assistant_v2.db*
+secrets.yaml
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
