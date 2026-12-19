@@ -1,1 +1,1 @@
-bootstrap brand icons and license
+restore valid brand icons and set topics

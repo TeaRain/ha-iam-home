@@ -8,110 +8,55 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   bootstrap:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Write brand icons and license
+        with:
+          fetch-depth: 0
+
+      - name: Restore valid brand icons
         run: |
-          mkdir -p custom_components/iam_home/brand
-          cat > /tmp/icon.b64 <<'B64'
-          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
-          B64
-          base64 -d /tmp/icon.b64 > custom_components/iam_home/brand/icon.png
-          cp custom_components/iam_home/brand/icon.png custom_components/iam_home/brand/icon@2x.png
-          curl -fsSL https://raw.githubusercontent.com/duanyudan86/ha-huawei-smarthome/master/LICENSE -o LICENSE
-      - name: Commit generated files
+          set -euo pipefail
+          base64 -d .github/bootstrap/icon.b64 > /tmp/icon.png
+          echo "0ebbd1fc78f583d73d76a69f13fcb9c43d98dc8d4f8675262e0ff72785f62305  /tmp/icon.png" | sha256sum -c -
+          cp /tmp/icon.png custom_components/iam_home/brand/icon.png
+          cp /tmp/icon.png custom_components/iam_home/brand/icon@2x.png
+
+      - name: Commit fixed icons and remove bootstrap files
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add custom_components/iam_home/brand/icon.png custom_components/iam_home/brand/icon@2x.png LICENSE
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "chore: add brand icons and GPL-3.0 license text"
-          git push
+          git rm -r --ignore-unmatch .github/bootstrap .github/workflows/bootstrap-assets.yml
+          git add custom_components/iam_home/brand/icon.png custom_components/iam_home/brand/icon@2x.png
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "fix: restore valid brand icons and remove bootstrap workflow"
+            git push origin HEAD:main
+          fi
+
+      - name: Set repository topics
+        continue-on-error: true
+        run: |
+          code=$(curl -sS -o /tmp/topics.json -w "%{http_code}" -X PUT \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/topics" \
+            -d '{"names":["home-assistant","hacs","home-assistant-integration","iam"]}')
+          echo "HTTP $code"
+          cat /tmp/topics.json; echo
+          test "$code" = "200"
+
+      - name: Dispatch Validate workflow
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/validate.yml/dispatches" \
+            -d '{"ref":"main"}'
